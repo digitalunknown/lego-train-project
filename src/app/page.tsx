@@ -31,8 +31,8 @@ export default function HomePage() {
                                         height={height}
                                         decoding="sync"
                                         draggable={false}
-                                        style={{ width, height }}
-                                        className="block max-w-none"
+                                        style={{ "--train-height": `${height}px` } as React.CSSProperties}
+                                        className="block h-(--train-height) w-auto max-w-none max-md:h-[calc((100dvh-4rem)/3)]"
                                     />
                                 </div>
                                 <p
