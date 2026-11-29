@@ -12,7 +12,7 @@ export function SiteCredit() {
     const [isOpen, setOpen] = useState(false);
 
     return (
-        <div className="ml-auto flex shrink-0 items-center gap-2 text-sm">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 text-xs md:gap-2 md:text-sm">
             <span className="text-tertiary">
                 <span className="max-md:hidden">Drawn by </span>
                 <a href="https://x.com/digitalunknown" target="_blank" rel="noopener noreferrer" className={creditClassName}>

@@ -65,7 +65,7 @@ function TrainRow({ illustration }: { illustration: Illustration }) {
 
             <AriaButton
                 aria-label={`${name}, set ${set.number}`}
-                className="group/label absolute bottom-2 left-2 z-10 flex min-h-11 cursor-pointer touch-manipulation items-center gap-2 rounded-xs bg-transparent px-2 text-xs font-medium text-primary opacity-0 translate-y-2 outline-focus-ring transition duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none max-md:translate-y-0 max-md:opacity-100 pointer-coarse:translate-y-0 pointer-coarse:opacity-100 md:left-6 md:gap-2.5 md:text-sm"
+                className="group/label absolute bottom-1 left-1 z-10 flex min-h-11 cursor-pointer touch-manipulation items-end gap-2 rounded-xs bg-transparent px-2 pb-1 text-[11px] font-medium text-primary opacity-0 translate-y-2 outline-focus-ring transition duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none max-md:translate-y-0 max-md:opacity-100 pointer-coarse:translate-y-0 pointer-coarse:opacity-100 md:bottom-2 md:left-6 md:items-center md:gap-2.5 md:pb-0 md:text-sm"
                 onPress={() => setOpen(true)}
             >
                 <span className="underline decoration-transparent underline-offset-4 transition duration-200 group-hover/label:decoration-current">
