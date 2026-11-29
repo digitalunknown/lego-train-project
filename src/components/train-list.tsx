@@ -68,10 +68,10 @@ function TrainRow({ illustration }: { illustration: Illustration }) {
                 className="group/label absolute bottom-2 left-2 z-10 flex min-h-11 cursor-pointer touch-manipulation items-center gap-2 rounded-xs bg-transparent px-2 text-xs font-medium text-primary opacity-0 translate-y-2 outline-focus-ring transition duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none max-md:translate-y-0 max-md:opacity-100 pointer-coarse:translate-y-0 pointer-coarse:opacity-100 md:left-6 md:gap-2.5 md:text-sm"
                 onPress={() => setOpen(true)}
             >
-                <span className="underline decoration-transparent underline-offset-4 transition duration-200 group-hover/label:decoration-current max-md:decoration-current">
+                <span className="underline decoration-transparent underline-offset-4 transition duration-200 group-hover/label:decoration-current">
                     {name}
                 </span>
-                <span className="text-tertiary underline decoration-transparent underline-offset-4 transition duration-200 group-hover/label:decoration-current max-md:decoration-current">
+                <span className="text-tertiary underline decoration-transparent underline-offset-4 transition duration-200 group-hover/label:decoration-current">
                     {set.number}
                 </span>
             </AriaButton>
