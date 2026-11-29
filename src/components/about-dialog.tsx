@@ -13,9 +13,12 @@ export function SiteCredit() {
 
     return (
         <div className="ml-auto flex shrink-0 items-center gap-2 text-sm">
-            <a href="https://x.com/digitalunknown" target="_blank" rel="noopener noreferrer" className={creditClassName}>
-                <span className="max-md:hidden">Drawn by </span>@digitalunknown
-            </a>
+            <span className="text-tertiary">
+                <span className="max-md:hidden">Drawn by </span>
+                <a href="https://x.com/digitalunknown" target="_blank" rel="noopener noreferrer" className={creditClassName}>
+                    @digitalunknown
+                </a>
+            </span>
             <span aria-hidden="true" className="text-tertiary">
                 ·
             </span>

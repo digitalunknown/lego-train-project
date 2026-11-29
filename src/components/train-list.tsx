@@ -8,7 +8,7 @@ import { displaySize, illustrations, trainName, type Illustration } from "@/data
 
 const pieceCount = new Intl.NumberFormat("en-US");
 
-/** A finger can wobble this far and still count as a tap. Past this, the gesture is a scroll. */
+/** Movement past this is a drag to scroll, not a click or tap. */
 const TAP_SLOP = 10;
 
 export function TrainList() {
@@ -27,12 +27,12 @@ function TrainRow({ illustration }: { illustration: Illustration }) {
     const name = trainName(illustration.src);
     const { set } = illustration;
     const [isOpen, setOpen] = useState(false);
-    const touchStart = useRef<{ x: number; y: number } | null>(null);
+    const pointerStart = useRef<{ x: number; y: number } | null>(null);
 
-    const openFromTap = (event: React.PointerEvent<HTMLLIElement>) => {
-        const start = touchStart.current;
-        touchStart.current = null;
-        if (!start || event.pointerType === "mouse") return;
+    const openFromPointer = (event: React.PointerEvent<HTMLLIElement>) => {
+        const start = pointerStart.current;
+        pointerStart.current = null;
+        if (!start || event.button !== 0) return;
 
         const moved = Math.hypot(event.clientX - start.x, event.clientY - start.y);
         if (moved <= TAP_SLOP) setOpen(true);
@@ -40,15 +40,15 @@ function TrainRow({ illustration }: { illustration: Illustration }) {
 
     return (
         <li
-            className="group relative border-b border-secondary transition-colors duration-300 ease-out touch-manipulation hover:bg-secondary"
+            className="group relative cursor-pointer border-b border-secondary transition-colors duration-300 ease-out touch-manipulation hover:bg-secondary"
             onPointerCancel={() => {
-                touchStart.current = null;
+                pointerStart.current = null;
             }}
             onPointerDown={(event) => {
-                if (event.pointerType === "mouse") return;
-                touchStart.current = { x: event.clientX, y: event.clientY };
+                if (event.button !== 0) return;
+                pointerStart.current = { x: event.clientX, y: event.clientY };
             }}
-            onPointerUp={openFromTap}
+            onPointerUp={openFromPointer}
         >
             <div className="scrollbar-hide w-full overflow-x-auto overflow-y-clip overscroll-x-contain">
                 <img
@@ -59,7 +59,7 @@ function TrainRow({ illustration }: { illustration: Illustration }) {
                     decoding="sync"
                     draggable={false}
                     style={{ "--train-height": `${height}px` } as React.CSSProperties}
-                    className="block h-(--train-height) w-auto max-w-none max-md:h-[calc((100dvh-4rem)/3)]"
+                    className="block h-(--train-height) w-auto max-w-none max-md:h-[calc((100svh-4rem)/3)]"
                 />
             </div>
 
