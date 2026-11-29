@@ -26,7 +26,6 @@ function TrainRow({ illustration }: { illustration: Illustration }) {
     const height = displaySize(illustration.height);
     const name = trainName(illustration.src);
     const { set } = illustration;
-    const officialName = set.legoName === name ? null : set.legoName;
     const [isOpen, setOpen] = useState(false);
     const touchStart = useRef<{ x: number; y: number } | null>(null);
 
@@ -66,7 +65,7 @@ function TrainRow({ illustration }: { illustration: Illustration }) {
 
             <AriaButton
                 aria-label={`${name}, set ${set.number}`}
-                className="group/label absolute bottom-2 left-2 z-10 flex min-h-11 cursor-pointer touch-manipulation items-center gap-2.5 rounded-xs bg-transparent px-2 text-sm font-medium text-primary opacity-0 translate-y-2 outline-focus-ring transition duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none max-md:translate-y-0 max-md:opacity-100 pointer-coarse:translate-y-0 pointer-coarse:opacity-100 md:left-6"
+                className="group/label absolute bottom-2 left-2 z-10 flex min-h-11 cursor-pointer touch-manipulation items-center gap-2 rounded-xs bg-transparent px-2 text-xs font-medium text-primary opacity-0 translate-y-2 outline-focus-ring transition duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none max-md:translate-y-0 max-md:opacity-100 pointer-coarse:translate-y-0 pointer-coarse:opacity-100 md:left-6 md:gap-2.5 md:text-sm"
                 onPress={() => setOpen(true)}
             >
                 <span className="underline decoration-transparent underline-offset-4 transition duration-200 group-hover/label:decoration-current max-md:decoration-current">
@@ -83,7 +82,6 @@ function TrainRow({ illustration }: { illustration: Illustration }) {
                         <AriaHeading slot="title" className="pr-8 text-lg font-semibold text-primary">
                             {name}
                         </AriaHeading>
-                        {officialName ? <p className="mt-1 text-sm text-tertiary">{officialName}</p> : null}
                         <dl className="mt-5 grid grid-cols-3 gap-4 border-y border-secondary py-4">
                             <div>
                                 <dt className="text-xs font-medium text-tertiary">Released</dt>

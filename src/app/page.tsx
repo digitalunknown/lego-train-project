@@ -1,21 +1,15 @@
+import { SiteCredit } from "@/components/about-dialog";
 import { TrainList } from "@/components/train-list";
 
 export default function HomePage() {
     return (
-        <div className="flex h-dvh flex-col bg-primary">
-            <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-secondary bg-primary px-4 md:px-8">
-                <h1 className="text-md font-semibold text-primary">LEGO Train Project</h1>
-                <a
-                    href="https://x.com/digitalunknown"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="shrink-0 rounded-xs text-sm font-medium text-tertiary outline-focus-ring transition duration-200 ease-out hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2"
-                >
-                    Drawn by @digitalunknown
-                </a>
+        <div className="flex min-h-lvh flex-col bg-primary pb-[env(safe-area-inset-bottom)] md:h-dvh md:min-h-0 md:pb-0">
+            <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-secondary bg-transparent px-4 pt-[env(safe-area-inset-top)] pb-3 md:h-16 md:flex-nowrap md:bg-primary md:px-8 md:pt-0 md:pb-0">
+                <h1 className="text-md font-semibold whitespace-nowrap text-primary">LEGO Train Project</h1>
+                <SiteCredit />
             </header>
 
-            <main className="scrollbar-hide min-h-0 flex-1 overflow-y-auto">
+            <main className="scrollbar-hide md:min-h-0 md:flex-1 md:overflow-y-auto">
                 <TrainList />
             </main>
         </div>
