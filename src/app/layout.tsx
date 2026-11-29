@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { RouteProvider } from "@/providers/router-provider";
-import { Theme } from "@/providers/theme";
 import "@/styles/globals.css";
 import { cx } from "@/utils/cx";
 
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
     viewportFit: "cover",
-    colorScheme: "light dark",
+    colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -27,11 +26,9 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="en" className="dark-mode">
             <body className={cx(inter.variable, "bg-primary antialiased")}>
-                <RouteProvider>
-                    <Theme>{children}</Theme>
-                </RouteProvider>
+                <RouteProvider>{children}</RouteProvider>
             </body>
         </html>
     );

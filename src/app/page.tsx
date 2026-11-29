@@ -11,7 +11,7 @@ export default function HomePage() {
                         alt=""
                         width={289}
                         height={185}
-                        className="h-5 w-auto dark:-ml-[calc(35/185*1.25rem)] md:h-6 md:dark:-ml-[calc(35/185*1.5rem)]"
+                        className="h-5 w-auto -ml-[calc(35/185*1.25rem)] md:h-6 md:-ml-[calc(35/185*1.5rem)]"
                     />
                     LEGO Train Project
                 </h1>

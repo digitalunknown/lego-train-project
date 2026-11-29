@@ -30,6 +30,7 @@
 
 html,
 body {
+    color-scheme: dark;
     font-family: var(--font-body);
     background-color: var(--color-bg-primary);
     -webkit-font-smoothing: antialiased;

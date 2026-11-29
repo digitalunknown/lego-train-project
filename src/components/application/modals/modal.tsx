@@ -12,7 +12,7 @@ export const ModalOverlay = (props: AriaModalOverlayProps) => {
             {...props}
             className={(state) =>
                 cx(
-                    "fixed inset-0 z-50 flex min-h-dvh w-full items-center justify-center bg-overlay/70 px-4 outline-hidden backdrop-blur-[6px] sm:px-8 dark:bg-black/80 dark:backdrop-blur-none",
+                    "fixed inset-0 z-50 flex min-h-dvh w-full items-center justify-center bg-black/80 px-4 outline-hidden backdrop-blur-none sm:px-8",
                     // Vertical padding
                     "pt-(--modal-pt) pb-(--modal-pb) [--modal-pb:16px] [--modal-pt:16px] sm:[--modal-pb:32px] sm:[--modal-pt:32px]",
                     // Animations
